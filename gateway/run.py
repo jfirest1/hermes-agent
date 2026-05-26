@@ -6677,6 +6677,18 @@ class GatewayRunner:
             # clearly moved on.
             _slash_confirm_mod.clear_if_stale(_quick_key)
 
+        # Deterministic Refuah shortcuts for high-frequency read-only lookups.
+        # These bypass the LLM so Jason gets simple health-record answers at
+        # Telegram/API speed instead of full model orchestration speed.
+        try:
+            from gateway.refuah_fast_path import maybe_handle_refuah_fast_path as _refuah_fast_path
+            _refuah_fast_reply = await _refuah_fast_path(event)
+        except Exception:
+            logger.debug("Refuah fast path failed; falling back to agent", exc_info=True)
+            _refuah_fast_reply = None
+        if _refuah_fast_reply is not None:
+            return _refuah_fast_reply
+
         # PRIORITY handling when an agent is already running for this session.
         # Default behavior is to interrupt immediately so user text/stop messages
         # are handled with minimal latency.

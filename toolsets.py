@@ -60,6 +60,10 @@ _HERMES_CORE_TOOLS = [
     "send_message",
     # Home Assistant smart home control (gated on HASS_TOKEN via check_fn)
     "ha_list_entities", "ha_get_state", "ha_list_services", "ha_call_service",
+    # Refuah personal health backend shortcuts
+    "refuah_health", "refuah_get_dashboard", "refuah_get_doctors",
+    "refuah_get_medications", "refuah_get_today", "refuah_get_open_items",
+    "refuah_add_appointment", "refuah_log_vitals", "refuah_process_visit_note",
     # Kanban multi-agent coordination — only in schema when the agent is
     # spawned as a kanban worker (HERMES_KANBAN_TASK env set) or the current
     # profile explicitly enables the kanban toolset. Gated via check_fn in
@@ -237,6 +241,16 @@ TOOLSETS = {
         "description": "Home Assistant smart home control and monitoring",
         "tools": ["ha_list_entities", "ha_get_state", "ha_list_services", "ha_call_service"],
         "includes": []
+    },
+
+    "refuah": {
+        "description": "Refuah personal health backend tools for doctors, medications, appointments, vitals, visit notes, dashboard, today, and open items",
+        "tools": [
+            "refuah_health", "refuah_get_dashboard", "refuah_get_doctors",
+            "refuah_get_medications", "refuah_get_today", "refuah_get_open_items",
+            "refuah_add_appointment", "refuah_log_vitals", "refuah_process_visit_note",
+        ],
+        "includes": [],
     },
 
     "kanban": {
